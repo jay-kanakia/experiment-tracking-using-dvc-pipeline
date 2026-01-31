@@ -1,0 +1,82 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python .\src\data_ingestion.py
+    deps:
+    - path: .\src\data_ingestion.py
+      hash: md5
+      md5: 50838da5259216627c5b4d517257d618
+      size: 3452
+    params:
+      params.yaml:
+        data_ingestion.test_size: 0.2
+    outs:
+    - path: .\data\raw\
+      hash: md5
+      md5: 5591c61465d52a3f7f8b8c92f8a2b20c.dir
+      size: 10142
+      nfiles: 2
+  feature_engineering:
+    cmd: python .\src\feature_engineering.py
+    deps:
+    - path: .\data\raw
+      hash: md5
+      md5: 5591c61465d52a3f7f8b8c92f8a2b20c.dir
+      size: 10142
+      nfiles: 2
+    - path: .\src\feature_engineering.py
+      hash: md5
+      md5: 9c8e33341fe927f711295a006ae34c4d
+      size: 3263
+    params:
+      params.yaml:
+        feature_engineering.n_components: 2
+    outs:
+    - path: .\data\processed\
+      hash: md5
+      md5: aa6f929a07586c762d77fe132b2d2189.dir
+      size: 4532
+      nfiles: 2
+  model_building:
+    cmd: python .\src\model_building.py
+    deps:
+    - path: .\data\processed\
+      hash: md5
+      md5: aa6f929a07586c762d77fe132b2d2189.dir
+      size: 4532
+      nfiles: 2
+    - path: .\src\model_building.py
+      hash: md5
+      md5: 7a1916ad11414d4382eddc381e683a01
+      size: 2791
+    params:
+      params.yaml:
+        model_building.bootstrap: true
+        model_building.criterion: gini
+        model_building.max_depth: 9
+        model_building.n_estimators: 215
+    outs:
+    - path: .\models\
+      hash: md5
+      md5: 42c2fb0c94e3010992d321e8280e8f39.dir
+      size: 794098
+      nfiles: 1
+  model_evaluation:
+    cmd: python .\src\model_evaluation.py
+    deps:
+    - path: .\data\processed\
+      hash: md5
+      md5: aa6f929a07586c762d77fe132b2d2189.dir
+      size: 4532
+      nfiles: 2
+    - path: .\models\
+      hash: md5
+      md5: 42c2fb0c94e3010992d321e8280e8f39.dir
+      size: 794098
+      nfiles: 1
+    outs:
+    - path: .\reports\
+      hash: md5
+      md5: 2a94cf87580d8b9d7dbb108396fbd651.dir
+      size: 116
+      nfiles: 1

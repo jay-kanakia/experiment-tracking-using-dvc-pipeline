@@ -1,0 +1,4 @@
+2026-01-30 22:38:29,216 - data_ingestion - ERROR - Unexpected error occured during data_preprocess
+2026-01-30 22:38:29,216 - data_ingestion - ERROR - Unexpected error occured during data ingestion step
+2026-01-31 18:52:45,788 - data_ingestion - ERROR - Unexpected error occured during data_preprocess
+2026-01-31 18:52:45,788 - data_ingestion - ERROR - Unexpected error occured during data ingestion step
