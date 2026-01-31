@@ -9,20 +9,20 @@ stages:
       size: 3452
     params:
       params.yaml:
-        data_ingestion.test_size: 0.2
+        data_ingestion.test_size: 0.25
     outs:
     - path: .\data\raw\
       hash: md5
-      md5: 5591c61465d52a3f7f8b8c92f8a2b20c.dir
-      size: 10142
+      md5: 3729c8d2b2d1264fbb6832c83d546631.dir
+      size: 10124
       nfiles: 2
   feature_engineering:
     cmd: python .\src\feature_engineering.py
     deps:
     - path: .\data\raw
       hash: md5
-      md5: 5591c61465d52a3f7f8b8c92f8a2b20c.dir
-      size: 10142
+      md5: 3729c8d2b2d1264fbb6832c83d546631.dir
+      size: 10124
       nfiles: 2
     - path: .\src\feature_engineering.py
       hash: md5
@@ -34,16 +34,16 @@ stages:
     outs:
     - path: .\data\processed\
       hash: md5
-      md5: aa6f929a07586c762d77fe132b2d2189.dir
-      size: 4532
+      md5: be37338c0cc554f708e6f546ba32b3f2.dir
+      size: 4523
       nfiles: 2
   model_building:
     cmd: python .\src\model_building.py
     deps:
     - path: .\data\processed\
       hash: md5
-      md5: aa6f929a07586c762d77fe132b2d2189.dir
-      size: 4532
+      md5: be37338c0cc554f708e6f546ba32b3f2.dir
+      size: 4523
       nfiles: 2
     - path: .\src\model_building.py
       hash: md5
@@ -51,32 +51,32 @@ stages:
       size: 2791
     params:
       params.yaml:
-        model_building.bootstrap: true
-        model_building.criterion: gini
-        model_building.max_depth: 9
-        model_building.n_estimators: 215
+        model_building.bootstrap: false
+        model_building.criterion: entropy
+        model_building.max_depth: 15
+        model_building.n_estimators: 199
     outs:
     - path: .\models\
       hash: md5
-      md5: 42c2fb0c94e3010992d321e8280e8f39.dir
-      size: 794098
+      md5: 58355887d4d25a12be1be4eb67fbdfba.dir
+      size: 1002472
       nfiles: 1
   model_evaluation:
     cmd: python .\src\model_evaluation.py
     deps:
     - path: .\data\processed\
       hash: md5
-      md5: aa6f929a07586c762d77fe132b2d2189.dir
-      size: 4532
+      md5: be37338c0cc554f708e6f546ba32b3f2.dir
+      size: 4523
       nfiles: 2
     - path: .\models\
       hash: md5
-      md5: 42c2fb0c94e3010992d321e8280e8f39.dir
-      size: 794098
+      md5: 58355887d4d25a12be1be4eb67fbdfba.dir
+      size: 1002472
       nfiles: 1
     outs:
     - path: .\reports\
       hash: md5
-      md5: 2a94cf87580d8b9d7dbb108396fbd651.dir
+      md5: 734615da0c1fdcb806e9daf0c0cc03f1.dir
       size: 116
       nfiles: 1

@@ -1,0 +1,6 @@
+data_ingestion_test_size: 0.25
+feature_engineering_n_components: 2
+model_building_n_estimators: 199
+model_building_criterion: entropy
+model_building_max_depth: 15
+model_building_bootstrap: false
